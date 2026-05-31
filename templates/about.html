@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+{% block title %}About — CropAdvisor AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h2 class="fw-bold text-center mb-2">
+    <i class="fas fa-brain text-success me-2"></i>About This Expert System
+  </h2>
+  <p class="text-center text-muted mb-5">Architecture, AI concepts, and academic foundations</p>
+
+  <!-- ── DEVELOPER INTRODUCTION ───────────────────────────────────────── -->
+  <div class="card mb-4 border-0 shadow-sm" style="border-top: 4px solid #2e7d32 !important; border-top-style: solid !important;">
+    <div class="card-body p-0">
+      <div class="row g-0">
+
+        <!-- Photo column -->
+        <div class="col-md-3 d-flex align-items-center justify-content-center p-4"
+             style="background: linear-gradient(135deg, #1b5e20, #2e7d32);">
+          <div class="text-center">
+            <img src="/static/developer.jpg"
+                 onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Zohaib+Ahmad&size=160&background=a5d6a7&color=1b5e20&bold=true&rounded=true'"
+                 alt="Zohaib Ahmad"
+                 style="width:140px; height:140px; border-radius:50%; object-fit:cover;
+                        border: 4px solid rgba(255,255,255,0.6); box-shadow: 0 4px 16px rgba(0,0,0,0.25);">
+            <div class="mt-3" style="color: rgba(255,255,255,0.9); font-size:.85rem; font-weight:600;">Zohaib Ahmad</div>
+            <div class="mt-1" style="color: rgba(255,255,255,0.6); font-size:.75rem; letter-spacing:.5px; text-transform:uppercase">Developer</div>
+          </div>
+        </div>
+
+        <!-- Info column -->
+        <div class="col-md-9 p-4">
+
+          <!-- Name and title -->
+          <div class="mb-3">
+            <h3 class="fw-bold mb-1" style="color:#1b5e20">Zohaib Ahmad</h3>
+            <p class="text-muted mb-0" style="font-size:.95rem">Developer &amp; Computer Science Student</p>
+          </div>
+
+          <!-- University banner -->
+          <div class="p-3 rounded mb-3 d-flex align-items-center gap-3"
+               style="background: linear-gradient(135deg, #e8f5e9, #f1f8e9); border: 1px solid #a5d6a7;">
+            <div style="font-size:2rem; line-height:1;">🎓</div>
+            <div>
+              <div class="fw-bold" style="color:#1b5e20; font-size:1rem;">COMSATS University Islamabad</div>
+              <div class="text-muted" style="font-size:.88rem;">Lahore Campus &nbsp;·&nbsp; Department of Computer Science</div>
+            </div>
+          </div>
+
+          <!-- Info cards -->
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="p-3 rounded" style="background:#f1f8e9; border-left: 3px solid #2e7d32">
+                <div class="text-muted small fw-semibold mb-1" style="letter-spacing:.5px; text-transform:uppercase; font-size:.72rem">Roll Number</div>
+                <div class="fw-bold" style="color:#1b5e20; font-size:1rem">FA24-BCS-121</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 rounded" style="background:#f1f8e9; border-left: 3px solid #2e7d32">
+                <div class="text-muted small fw-semibold mb-1" style="letter-spacing:.5px; text-transform:uppercase; font-size:.72rem">Semester</div>
+                <div class="fw-bold" style="color:#1b5e20; font-size:1rem">4th Semester</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 rounded" style="background:#f1f8e9; border-left: 3px solid #2e7d32">
+                <div class="text-muted small fw-semibold mb-1" style="letter-spacing:.5px; text-transform:uppercase; font-size:.72rem">Degree Program</div>
+                <div class="fw-bold" style="color:#1b5e20; font-size:1rem">BS Computer Science (BSCS)</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 rounded" style="background:#f1f8e9; border-left: 3px solid #2e7d32">
+                <div class="text-muted small fw-semibold mb-1" style="letter-spacing:.5px; text-transform:uppercase; font-size:.72rem">Course</div>
+                <div class="fw-bold" style="color:#1b5e20; font-size:1rem">Artificial Intelligence</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 rounded" style="background:#f1f8e9; border-left: 3px solid #2e7d32">
+                <div class="text-muted small fw-semibold mb-1" style="letter-spacing:.5px; text-transform:uppercase; font-size:.72rem">Department</div>
+                <div class="fw-bold" style="color:#1b5e20; font-size:1rem">Department of Computer Science</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 rounded" style="background:#f1f8e9; border-left: 3px solid #2e7d32">
+                <div class="text-muted small fw-semibold mb-1" style="letter-spacing:.5px; text-transform:uppercase; font-size:.72rem">Project Type</div>
+                <div class="fw-bold" style="color:#1b5e20; font-size:1rem">Expert System — Semester Project</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- About blurb -->
+          <div class="mt-3 p-3 rounded" style="background:#e8f5e9; border: 1px solid #c8e6c9;">
+            <p class="mb-0 text-muted" style="font-size:.9rem; line-height:1.7">
+              This project was designed and developed as a semester project for the Artificial Intelligence
+              course at COMSATS University Islamabad, Lahore Campus. It implements a complete rule-based
+              Expert System using Forward Chaining inference, Fuzzy Logic, Conflict Resolution, and
+              Explainable AI — applied to the domain of agricultural advisory for farmers.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── WHAT IS AN EXPERT SYSTEM ─────────────────────────────────────── -->
+  <div class="card mb-4">
+    <div class="card-header bg-success text-white fw-bold">
+      What is an Expert System?
+    </div>
+    <div class="card-body">
+      <p>An <strong>Expert System (ES)</strong> is a branch of Artificial Intelligence that captures the knowledge and decision-making abilities of a human expert in a specific domain and encodes it as a computer program. It uses a <em>Knowledge Base</em> (facts + rules) and an <em>Inference Engine</em> (reasoning mechanism) to solve problems and provide recommendations.</p>
+      <div class="row g-3 mt-2">
+        <div class="col-md-4">
+          <div class="p-3 bg-light rounded text-center">
+            <h5>🧠 Knowledge Base</h5>
+            <p class="text-muted mb-0">Stores domain expertise as IF-THEN rules and facts derived from agricultural research.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 bg-light rounded text-center">
+            <h5>⚙️ Inference Engine</h5>
+            <p class="text-muted mb-0">Applies rules to facts to derive new conclusions. This system uses <strong>forward chaining</strong>.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 bg-light rounded text-center">
+            <h5>💬 Explanation Module</h5>
+            <p class="text-muted mb-0">Explains every recommendation: which rules fired, why, and with what certainty.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FORWARD CHAINING ──────────────────────────────────────────────── -->
+  <div class="card mb-4">
+    <div class="card-header bg-primary text-white fw-bold">
+      Forward Chaining (Data-Driven Reasoning)
+    </div>
+    <div class="card-body">
+      <p><strong>Forward chaining</strong> starts from known facts and applies rules to derive new facts until a goal is reached or no more rules can fire. It is <em>data-driven</em>: the system moves from evidence → conclusions, not the other way around.</p>
+      <ol>
+        <li>User enters environmental conditions (temperature, humidity, etc.).</li>
+        <li>These become <strong>initial facts</strong> in the Working Memory.</li>
+        <li>The engine evaluates each rule: <em>IF conditions match facts THEN fire rule</em>.</li>
+        <li>Fired rules add new conclusions to Working Memory.</li>
+        <li>The loop repeats until no new rules fire (<strong>quiescence</strong>).</li>
+        <li>The Conflict Resolution module selects the best recommendation per module.</li>
+        <li>The Explanation Engine generates the reasoning trace.</li>
+      </ol>
+      <div class="bg-dark text-light p-3 rounded" style="font-family: monospace; line-height: 1.8;">
+        <span style="color:#a5d6a7">Algorithm: Forward_Chain(facts, rules)</span><br>
+        &nbsp;&nbsp;agenda = []<br>
+        &nbsp;&nbsp;<span style="color:#80cbc4">while</span> changed:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#80cbc4">for</span> rule <span style="color:#80cbc4">in</span> rules:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#80cbc4">if</span> rule.preconditions &sube; facts:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;facts &cup;= rule.conclusions<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;agenda.append(rule)<br>
+        &nbsp;&nbsp;<span style="color:#f48fb1">return</span> agenda &nbsp;<span style="color:#888">// all fired rules</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FUZZY LOGIC ───────────────────────────────────────────────────── -->
+  <div class="card mb-4">
+    <div class="card-header bg-info text-white fw-bold">
+      Fuzzy Logic
+    </div>
+    <div class="card-body">
+      <p><strong>Fuzzy logic</strong> allows the system to reason with linguistic categories rather than crisp binary thresholds. Instead of simply checking <code>temperature &gt; 35</code>, the system computes <em>degree of membership</em> in overlapping categories like <em>warm</em>, <em>hot</em>, and <em>very hot</em>.</p>
+      <p>This system implements <strong>trapezoidal membership functions</strong> for five variables:</p>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="p-2 bg-light rounded">
+            <strong>Temperature</strong>:
+            <span class="text-muted small">very_cold, cold, cool, moderate, warm, hot, very_hot</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-2 bg-light rounded">
+            <strong>Humidity</strong>:
+            <span class="text-muted small">very_dry, dry, moderate, humid, very_humid, saturated</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-2 bg-light rounded">
+            <strong>Rainfall</strong>:
+            <span class="text-muted small">none, light, moderate, heavy, very_heavy, extreme</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-2 bg-light rounded">
+            <strong>Soil Moisture</strong>:
+            <span class="text-muted small">very_dry, dry, moist, wet, very_wet</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-2 bg-light rounded">
+            <strong>Wind Speed</strong>:
+            <span class="text-muted small">calm, light, moderate, strong, storm</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CONFLICT RESOLUTION ───────────────────────────────────────────── -->
+  <div class="card mb-4">
+    <div class="card-header bg-warning text-dark fw-bold">
+      Conflict Resolution
+    </div>
+    <div class="card-body">
+      <p>When multiple rules fire for the same advisory module, the <strong>Conflict Resolution</strong> module selects the most appropriate winner using a four-tier strategy:</p>
+      <div class="table-responsive">
+        <table class="table table-sm table-bordered align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>Tier</th>
+              <th>Strategy</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fw-bold text-danger">1</td>
+              <td><strong>Safety Override</strong></td>
+              <td>Rain forecast overrides irrigation; storm overrides harvest</td>
+            </tr>
+            <tr>
+              <td class="fw-bold text-warning">2</td>
+              <td><strong>Priority Ordering</strong></td>
+              <td>Priority 1 rule beats Priority 3 rule</td>
+            </tr>
+            <tr>
+              <td class="fw-bold text-info">3</td>
+              <td><strong>Certainty Tiebreak</strong></td>
+              <td>95% certainty beats 80% when priority ties</td>
+            </tr>
+            <tr>
+              <td class="fw-bold text-secondary">4</td>
+              <td><strong>Specificity</strong></td>
+              <td>Rule matching 6 conditions beats rule matching 3</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── KNOWLEDGE ACQUISITION ─────────────────────────────────────────── -->
+  <div class="card mb-4">
+    <div class="card-header bg-secondary text-white fw-bold">
+      Knowledge Acquisition
+    </div>
+    <div class="card-body">
+      <p>Rules were derived from multiple agricultural knowledge sources:</p>
+      <ul>
+        <li><strong>PARC / NARC Guidelines</strong> – Pakistan Agricultural Research Council crop management manuals</li>
+        <li><strong>FAO Crop Water Requirements</strong> – UN Food and Agriculture Organization irrigation tables</li>
+        <li><strong>CIMMYT Wheat &amp; Maize Research</strong> – International disease-resistant variety guidelines</li>
+        <li><strong>IPM Frameworks</strong> – Integrated Pest Management thresholds from agricultural universities</li>
+        <li><strong>WMO Agrometeorological Guides</strong> – World Meteorological Organization forecasting for farmers</li>
+        <li><strong>Domain Expert Interviews</strong> – Simulated knowledge from published extension officer guides</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

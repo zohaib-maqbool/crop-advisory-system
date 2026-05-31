@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+{% block title %}Get Advisory — CropAdvisor AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+
+      <div class="text-center mb-4">
+        <h2 class="fw-bold"><i class="fas fa-sliders-h text-success me-2"></i>Enter Farm Conditions</h2>
+        <p class="text-muted">Fill in your current weather and soil parameters to receive expert recommendations.</p>
+      </div>
+
+      <form action="/results" method="POST" id="advisoryForm">
+        <div class="card mb-4">
+          <div class="card-header bg-success text-white">
+            <i class="fas fa-cloud-sun me-2"></i>Weather Conditions
+          </div>
+          <div class="card-body p-4">
+            <div class="row g-4">
+
+              <!-- Temperature -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">
+                  🌡️ Temperature (°C)
+                  <span class="badge bg-success ms-2" id="tempVal">28</span>
+                </label>
+                <input type="range" class="form-range" name="temperature" id="temperature"
+                       min="-5" max="55" step="0.5" value="28"
+                       oninput="document.getElementById('tempVal').textContent=this.value">
+                <div class="d-flex justify-content-between text-muted" style="font-size:.78rem">
+                  <span>-5°C (Freezing)</span><span>55°C (Extreme Heat)</span>
+                </div>
+              </div>
+
+              <!-- Humidity -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">
+                  💧 Humidity (%)
+                  <span class="badge bg-primary ms-2" id="humVal">65</span>
+                </label>
+                <input type="range" class="form-range" name="humidity" id="humidity"
+                       min="0" max="100" step="1" value="65"
+                       oninput="document.getElementById('humVal').textContent=this.value">
+                <div class="d-flex justify-content-between text-muted" style="font-size:.78rem">
+                  <span>0% (Bone Dry)</span><span>100% (Saturated)</span>
+                </div>
+              </div>
+
+              <!-- Rainfall -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">
+                  🌧️ Rainfall (mm)
+                  <span class="badge bg-info text-dark ms-2" id="rainVal">10</span>
+                </label>
+                <input type="range" class="form-range" name="rainfall" id="rainfall"
+                       min="0" max="300" step="1" value="10"
+                       oninput="document.getElementById('rainVal').textContent=this.value">
+                <div class="d-flex justify-content-between text-muted" style="font-size:.78rem">
+                  <span>0 mm (None)</span><span>300 mm (Flood)</span>
+                </div>
+              </div>
+
+              <!-- Wind Speed -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">
+                  💨 Wind Speed (km/h)
+                  <span class="badge bg-secondary ms-2" id="windVal">15</span>
+                </label>
+                <input type="range" class="form-range" name="wind_speed" id="wind_speed"
+                       min="0" max="120" step="1" value="15"
+                       oninput="document.getElementById('windVal').textContent=this.value">
+                <div class="d-flex justify-content-between text-muted" style="font-size:.78rem">
+                  <span>0 km/h (Calm)</span><span>120 km/h (Hurricane)</span>
+                </div>
+              </div>
+
+              <!-- Forecast -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">⛅ Weather Forecast</label>
+                <select class="form-select" name="forecast">
+                  <option value="Sunny">☀️ Sunny</option>
+                  <option value="Clear">🌤️ Clear</option>
+                  <option value="Partly Cloudy" selected>⛅ Partly Cloudy</option>
+                  <option value="Cloudy">☁️ Cloudy</option>
+                  <option value="Rain">🌦️ Rain</option>
+                  <option value="Heavy Rain">🌧️ Heavy Rain</option>
+                  <option value="Thunderstorm">⛈️ Thunderstorm</option>
+                  <option value="Storm">🌪️ Storm</option>
+                  <option value="Hot">🔥 Hot</option>
+                </select>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header bg-warning text-dark">
+            <i class="fas fa-seedling me-2"></i>Soil &amp; Crop Information
+          </div>
+          <div class="card-body p-4">
+            <div class="row g-4">
+
+              <!-- Soil Moisture -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">
+                  🌱 Soil Moisture (%)
+                  <span class="badge bg-warning text-dark ms-2" id="smVal">40</span>
+                </label>
+                <input type="range" class="form-range" name="soil_moisture" id="soil_moisture"
+                       min="0" max="100" step="1" value="40"
+                       oninput="document.getElementById('smVal').textContent=this.value">
+                <div class="d-flex justify-content-between text-muted" style="font-size:.78rem">
+                  <span>0% (Desert Dry)</span><span>100% (Flooded)</span>
+                </div>
+              </div>
+
+              <!-- Season -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">📅 Season</label>
+                <select class="form-select" name="season">
+                  <option value="Kharif" selected>Kharif (Jun–Oct)</option>
+                  <option value="Rabi">Rabi (Oct–Mar)</option>
+                  <option value="Summer">Summer (Mar–Jun)</option>
+                  <option value="Zaid">Zaid / Short Season</option>
+                </select>
+              </div>
+
+              <!-- Soil Type -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">🪨 Soil Type</label>
+                <select class="form-select" name="soil_type">
+                  <option value="Loamy" selected>Loamy</option>
+                  <option value="Clay">Clay</option>
+                  <option value="Sandy">Sandy</option>
+                  <option value="Sandy Loam">Sandy Loam</option>
+                  <option value="Black Cotton">Black Cotton</option>
+                  <option value="Silty">Silty</option>
+                  <option value="Chalky">Chalky</option>
+                </select>
+              </div>
+
+              <!-- Crop Type -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">🌾 Current / Target Crop</label>
+                <select class="form-select" name="crop_type">
+                  <option value="General" selected>General / Not Specified</option>
+                  <option value="Rice">Rice</option>
+                  <option value="Wheat">Wheat</option>
+                  <option value="Cotton">Cotton</option>
+                  <option value="Maize">Maize</option>
+                  <option value="Sugarcane">Sugarcane</option>
+                  <option value="Mustard">Mustard</option>
+                  <option value="Soybean">Soybean</option>
+                  <option value="Groundnut">Groundnut</option>
+                  <option value="Sunflower">Sunflower</option>
+                  <option value="Barley">Barley</option>
+                </select>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Scenarios -->
+        <div class="card mb-4">
+          <div class="card-header bg-info text-white">
+            <i class="fas fa-flask me-2"></i>Quick Test Scenarios
+          </div>
+          <div class="card-body">
+            <p class="text-muted mb-3">Load a predefined test scenario:</p>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-sm btn-outline-danger" onclick="loadScenario('drought')">🏜️ Drought</button>
+              <button type="button" class="btn btn-sm btn-outline-primary" onclick="loadScenario('flood')">🌊 Flood</button>
+              <button type="button" class="btn btn-sm btn-outline-success" onclick="loadScenario('ideal')">✅ Ideal Farming</button>
+              <button type="button" class="btn btn-sm btn-outline-warning" onclick="loadScenario('fungal')">🍄 Fungal Risk</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" onclick="loadScenario('storm')">⛈️ Storm</button>
+              <button type="button" class="btn btn-sm btn-outline-info" onclick="loadScenario('wheat')">🌾 Wheat Season</button>
+              <button type="button" class="btn btn-sm btn-outline-dark" onclick="loadScenario('cotton')">🪡 Cotton Kharif</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="btn btn-success btn-lg px-5 shadow">
+            <i class="fas fa-brain me-2"></i>Run Expert System Analysis
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const SCENARIOS = {
+  drought: { temperature:42, humidity:18, rainfall:0, wind_speed:25, soil_moisture:8,
+             season:"Kharif", soil_type:"Sandy", forecast:"Sunny", crop_type:"General" },
+  flood:   { temperature:28, humidity:90, rainfall:220, wind_speed:20, soil_moisture:92,
+             season:"Kharif", soil_type:"Clay", forecast:"Heavy Rain", crop_type:"Rice" },
+  ideal:   { temperature:26, humidity:60, rainfall:25, wind_speed:10, soil_moisture:45,
+             season:"Kharif", soil_type:"Loamy", forecast:"Partly Cloudy", crop_type:"Rice" },
+  fungal:  { temperature:25, humidity:88, rainfall:35, wind_speed:8, soil_moisture:65,
+             season:"Kharif", soil_type:"Loamy", forecast:"Cloudy", crop_type:"Rice" },
+  storm:   { temperature:30, humidity:82, rainfall:15, wind_speed:70, soil_moisture:50,
+             season:"Kharif", soil_type:"Loamy", forecast:"Thunderstorm", crop_type:"Cotton" },
+  wheat:   { temperature:18, humidity:55, rainfall:20, wind_speed:12, soil_moisture:38,
+             season:"Rabi", soil_type:"Sandy Loam", forecast:"Clear", crop_type:"Wheat" },
+  cotton:  { temperature:32, humidity:62, rainfall:55, wind_speed:14, soil_moisture:42,
+             season:"Kharif", soil_type:"Black Cotton", forecast:"Partly Cloudy", crop_type:"Cotton" },
+};
+
+function loadScenario(name) {
+  const s = SCENARIOS[name];
+  if (!s) return;
+  document.getElementById('temperature').value   = s.temperature;
+  document.getElementById('humidity').value      = s.humidity;
+  document.getElementById('rainfall').value      = s.rainfall;
+  document.getElementById('wind_speed').value    = s.wind_speed;
+  document.getElementById('soil_moisture').value = s.soil_moisture;
+
+  document.getElementById('tempVal').textContent = s.temperature;
+  document.getElementById('humVal').textContent  = s.humidity;
+  document.getElementById('rainVal').textContent = s.rainfall;
+  document.getElementById('windVal').textContent = s.wind_speed;
+  document.getElementById('smVal').textContent   = s.soil_moisture;
+
+  document.querySelector('[name=season]').value   = s.season;
+  document.querySelector('[name=soil_type]').value = s.soil_type;
+  document.querySelector('[name=forecast]').value = s.forecast;
+  document.querySelector('[name=crop_type]').value = s.crop_type;
+}
+</script>
+{% endblock %}

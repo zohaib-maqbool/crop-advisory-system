@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block title %}Home — CropAdvisor AI Expert System{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero">
+  <div class="container text-center">
+    <div class="mb-3">
+      <span style="font-size:4rem;">🌾</span>
+    </div>
+    <h1>Weather-Based Crop Advisory<br><span style="color:#a5d6a7">Expert System</span></h1>
+    <p class="lead mt-3 mb-4" style="color:rgba(255,255,255,.85)">
+      An AI-powered agricultural intelligence platform using<br>
+      <strong>Forward Chaining</strong> · <strong>Fuzzy Logic</strong> · <strong>Explainable AI</strong>
+    </p>
+    <a href="/advisory" class="btn btn-light btn-lg px-5 fw-bold shadow">
+      <i class="fas fa-magic me-2"></i>Get Your Farm Advisory
+    </a>
+  </div>
+</section>
+
+<!-- Stats strip -->
+<div class="bg-white py-3 shadow-sm">
+  <div class="container">
+    <div class="row text-center g-2">
+      <div class="col-6 col-md-2">
+        <div class="fw-bold fs-4 text-success">{{ stats.total_rules }}</div>
+        <small class="text-muted">Expert Rules</small>
+      </div>
+      <div class="col-6 col-md-2">
+        <div class="fw-bold fs-4 text-primary">5</div>
+        <small class="text-muted">Advisory Modules</small>
+      </div>
+      <div class="col-6 col-md-2">
+        <div class="fw-bold fs-4 text-warning">5</div>
+        <small class="text-muted">Fuzzy Variables</small>
+      </div>
+      <div class="col-6 col-md-2">
+        <div class="fw-bold fs-4 text-info">3</div>
+        <small class="text-muted">Conflict Strategies</small>
+      </div>
+      <div class="col-6 col-md-2">
+        <div class="fw-bold fs-4 text-danger">20</div>
+        <small class="text-muted">Test Scenarios</small>
+      </div>
+      <div class="col-6 col-md-2">
+        <div class="fw-bold fs-4" style="color:#8e44ad">100%</div>
+        <small class="text-muted">Explainable</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Feature cards -->
+<div class="container py-5">
+  <h2 class="text-center fw-bold mb-4">What This System Does</h2>
+  <div class="row g-4">
+
+    <div class="col-md-4">
+      <div class="card h-100 advisory-card">
+        <div class="card-body text-center p-4">
+          <div class="fs-1 mb-3">🌱</div>
+          <h5 class="fw-bold">Crop Recommendation</h5>
+          <p class="text-muted">Recommends the most suitable crops (Rice, Wheat, Cotton, Maize, Sugarcane &amp; more) based on temperature, rainfall, humidity, season, and soil type.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 advisory-card">
+        <div class="card-body text-center p-4">
+          <div class="fs-1 mb-3">💧</div>
+          <h5 class="fw-bold">Irrigation Advisory</h5>
+          <p class="text-muted">Determines whether irrigation is urgent, moderate, delayed, or unnecessary — factoring in soil moisture, forecast, wind speed, and evapotranspiration.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 advisory-card">
+        <div class="card-body text-center p-4">
+          <div class="fs-1 mb-3">🐛</div>
+          <h5 class="fw-bold">Pest &amp; Disease Risk</h5>
+          <p class="text-muted">Detects fungal disease, bacterial blight, leaf blight, aphid infestations, locust threats, nematodes, and more from weather patterns.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 advisory-card">
+        <div class="card-body text-center p-4">
+          <div class="fs-1 mb-3">🧪</div>
+          <h5 class="fw-bold">Fertilizer Advisory</h5>
+          <p class="text-muted">Advises when and what fertilizer to apply — nitrogen, phosphorus, potash — or when to delay due to rain, cold, or waterlogged conditions.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 advisory-card">
+        <div class="card-body text-center p-4">
+          <div class="fs-1 mb-3">🌾</div>
+          <h5 class="fw-bold">Harvest Advisory</h5>
+          <p class="text-muted">Warns against harvesting before rain, storms, high winds, or excessive moisture, and identifies optimal dry, calm harvesting windows.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 advisory-card">
+        <div class="card-body text-center p-4">
+          <div class="fs-1 mb-3">🧠</div>
+          <h5 class="fw-bold">Explainable AI</h5>
+          <p class="text-muted">Every recommendation comes with a full reasoning chain: which rules fired, why they fired, conflict resolution steps, and certainty percentages.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- AI Architecture section -->
+<div class="bg-white py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-4">Expert System Architecture</h2>
+    <div class="row g-4 align-items-center">
+      <div class="col-md-6">
+        <h5><i class="fas fa-arrow-right text-success me-2"></i>Forward Chaining Engine</h5>
+        <p class="text-muted">The inference engine starts from environmental facts and repeatedly applies matching rules until no new conclusions can be drawn (fixed-point quiescence).</p>
+        <h5><i class="fas fa-brain text-primary me-2"></i>Fuzzy Logic Layer</h5>
+        <p class="text-muted">Crisp numbers (e.g. temperature = 34°C) are converted to linguistic fuzzy sets (warm, hot) using trapezoidal membership functions — mirroring how human experts think.</p>
+        <h5><i class="fas fa-balance-scale text-warning me-2"></i>Conflict Resolution</h5>
+        <p class="text-muted">When multiple rules fire for the same decision, the system resolves conflicts using safety overrides → priority ordering → certainty scores → specificity counting.</p>
+      </div>
+      <div class="col-md-6">
+        <div class="card bg-dark text-light p-4" style="font-family:monospace; font-size:.85rem">
+          <div style="color:#a5d6a7">// Forward Chaining Loop</div>
+          <div>facts = user_inputs</div>
+          <div>while changed:</div>
+          <div>&nbsp;&nbsp;for rule in knowledge_base:</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;if rule.conditions(facts):</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#80cbc4">fire(rule)</span></div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;facts.update(rule.conclusion)</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trace.append(rule)</div>
+          <div style="color:#f48fb1">// Quiescence reached →</div>
+          <div style="color:#f48fb1">// resolve_conflicts(fired)</div>
+          <div style="color:#f48fb1">// generate_explanation()</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="container py-5 text-center">
+  <h3 class="fw-bold mb-3">Ready to get smart farm recommendations?</h3>
+  <a href="/advisory" class="btn btn-success btn-lg px-5">
+    <i class="fas fa-seedling me-2"></i>Start Advisory &rarr;
+  </a>
+  <a href="/knowledge" class="btn btn-outline-secondary btn-lg px-4 ms-2">
+    <i class="fas fa-book me-2"></i>Browse Rules
+  </a>
+</div>
+{% endblock %}

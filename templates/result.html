@@ -1,0 +1,331 @@
+{% extends "base.html" %}
+{% block title %}Advisory Results — CropAdvisor AI{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div>
+      <h2 class="fw-bold mb-0"><i class="fas fa-chart-bar text-success me-2"></i>Advisory Results</h2>
+      <p class="text-muted mb-0">{{ fired_count }} rules fired &bull; {{ resolved_rules|length }} resolved &bull; Avg certainty: {{ avg_certainty }}%</p>
+    </div>
+    <div class="d-flex gap-2">
+      {% if risk_level == "High" %}
+        <span class="badge fs-6 px-3 py-2 bg-danger">⚠️ HIGH RISK</span>
+      {% elif risk_level == "Moderate" %}
+        <span class="badge fs-6 px-3 py-2 bg-warning text-dark">⚡ MODERATE RISK</span>
+      {% else %}
+        <span class="badge fs-6 px-3 py-2 bg-success">✅ LOW RISK</span>
+      {% endif %}
+      <a href="/advisory" class="btn btn-outline-secondary btn-sm">← New Analysis</a>
+    </div>
+  </div>
+
+  <!-- Input Summary -->
+  <div class="card mb-4">
+    <div class="card-header bg-secondary text-white">
+      <i class="fas fa-clipboard-list me-2"></i>Input Conditions
+    </div>
+    <div class="card-body">
+      <div class="row g-2 text-center">
+        <div class="col-6 col-md-3 col-lg"><div class="fw-bold text-danger">{{ facts.temperature }}°C</div><small class="text-muted">Temperature</small></div>
+        <div class="col-6 col-md-3 col-lg"><div class="fw-bold text-primary">{{ facts.humidity }}%</div><small class="text-muted">Humidity</small></div>
+        <div class="col-6 col-md-3 col-lg"><div class="fw-bold text-info">{{ facts.rainfall }} mm</div><small class="text-muted">Rainfall</small></div>
+        <div class="col-6 col-md-3 col-lg"><div class="fw-bold text-secondary">{{ facts.wind_speed }} km/h</div><small class="text-muted">Wind</small></div>
+        <div class="col-6 col-md-3 col-lg"><div class="fw-bold text-warning">{{ facts.soil_moisture }}%</div><small class="text-muted">Soil Moisture</small></div>
+        <div class="col-6 col-md-3 col-lg"><div class="fw-bold">{{ facts.season }}</div><small class="text-muted">Season</small></div>
+        <div class="col-6 col-md-3 col-lg"><div class="fw-bold">{{ facts.soil_type }}</div><small class="text-muted">Soil Type</small></div>
+        <div class="col-6 col-md-3 col-lg"><div class="fw-bold">{{ facts.forecast }}</div><small class="text-muted">Forecast</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Advisory Module Cards -->
+  <h4 class="fw-bold mb-3"><i class="fas fa-lightbulb text-warning me-2"></i>Recommendations</h4>
+  <div class="row g-3 mb-4">
+    {% set color_map = {'success':'#2ecc71','primary':'#3498db','warning':'#f39c12','info':'#17a2b8','secondary':'#6c757d'} %}
+    {% for mod, data in summaries.items() %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card advisory-card h-100" style="border-top: 4px solid {{ color_map.get(data.color, '#888') }}">
+        <div class="card-body p-3">
+          <div class="d-flex align-items-start gap-2 mb-2">
+            <i class="fas fa-{{ data.icon }} mt-1 text-{{ data.color }}"></i>
+            <div>
+              <div class="fw-bold small text-uppercase text-muted">{{ data.label }}</div>
+              <div class="fw-bold fs-5">{{ data.result }}</div>
+            </div>
+          </div>
+          {% if data.certainty %}
+          <div class="mb-2">
+            <div class="d-flex justify-content-between">
+              <small class="text-muted">Certainty</small>
+              <small class="fw-bold">{{ data.certainty }}%</small>
+            </div>
+            <div class="progress" style="height:6px">
+              <div class="progress-bar bg-{{ data.color }}" style="width:{{ data.certainty }}%"></div>
+            </div>
+          </div>
+          {% endif %}
+          {% if data.explanation %}
+          <p class="text-muted small mb-1">{{ data.explanation[:160] }}{% if data.explanation|length > 160 %}…{% endif %}</p>
+          {% endif %}
+          {% if data.rules %}
+          <div class="text-muted" style="font-size:.72rem">Rules: {{ data.rules | join(', ') }}</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Charts row -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-5">
+      <div class="card h-100">
+        <div class="card-header bg-light fw-semibold">
+          <i class="fas fa-chart-bar me-2 text-success"></i>Module Certainty Scores
+        </div>
+        <div class="card-body"><canvas id="certaintyChart" height="220"></canvas></div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-header bg-light fw-semibold">
+          <i class="fas fa-tachometer-alt me-2 text-danger"></i>Overall Risk
+        </div>
+        <div class="card-body d-flex flex-column align-items-center justify-content-center">
+          <canvas id="riskChart" height="200"></canvas>
+          <div class="fw-bold fs-5 mt-2
+            {% if risk_level=='High' %}text-danger{% elif risk_level=='Moderate' %}text-warning{% else %}text-success{% endif %}">
+            {{ risk_level }} Risk ({{ risk_score }}/15)
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card h-100">
+        <div class="card-header bg-light fw-semibold">
+          <i class="fas fa-radar me-2 text-primary"></i>Fuzzy Dominance
+        </div>
+        <div class="card-body"><canvas id="radarChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fuzzy Logic Explanation -->
+  <div class="card mb-4">
+    <div class="card-header bg-info text-white" data-bs-toggle="collapse" data-bs-target="#fuzzyPanel" style="cursor:pointer">
+      <i class="fas fa-wave-square me-2"></i>Fuzzy Logic Memberships
+      <i class="fas fa-chevron-down float-end mt-1"></i>
+    </div>
+    <div class="collapse show" id="fuzzyPanel">
+      <div class="card-body">
+        <p class="text-muted small mb-3">Each crisp input value is mapped to linguistic fuzzy categories using trapezoidal membership functions.</p>
+        <div class="row g-3">
+          {% for entry in explanation.fuzzy_explanation %}
+          <div class="col-md-6 col-lg-4">
+            <div class="p-3 bg-light rounded">
+              <div class="fw-semibold">{{ entry.variable }}</div>
+              <div class="text-muted small">Value: <strong>{{ entry.value }}</strong> → <span class="badge bg-info text-dark">{{ entry.dominant }}</span></div>
+              <div class="text-muted" style="font-size:.75rem">{{ entry.memberships }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reasoning Chain / Explanation Trace -->
+  <div class="card mb-4">
+    <div class="card-header bg-success text-white" data-bs-toggle="collapse" data-bs-target="#tracePanel" style="cursor:pointer">
+      <i class="fas fa-project-diagram me-2"></i>Reasoning Chain — {{ resolved_rules|length }} Rules Resolved
+      <i class="fas fa-chevron-down float-end mt-1"></i>
+    </div>
+    <div class="collapse show" id="tracePanel">
+      <div class="card-body">
+        {% if resolved_rules %}
+        <div class="table-responsive">
+          <table class="table table-sm table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Rule ID</th>
+                <th>Module</th>
+                <th>Conclusion</th>
+                <th>Certainty</th>
+                <th>Priority</th>
+                <th>Reasoning</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for rule in resolved_rules %}
+              <tr>
+                <td><code>{{ rule.id }}</code></td>
+                <td><small class="text-muted">{{ rule.module.replace('_',' ').title() }}</small></td>
+                <td>
+                  {% for k,v in rule.conclusion.items() %}
+                  <span class="badge bg-secondary me-1">{{ k }}: {{ v }}</span>
+                  {% endfor %}
+                </td>
+                <td>
+                  <span class="certainty-badge
+                    {% if rule.certainty >= 85 %}bg-success text-white
+                    {% elif rule.certainty >= 70 %}bg-warning text-dark
+                    {% else %}bg-secondary text-white{% endif %}">
+                    {{ rule.certainty }}%
+                  </span>
+                </td>
+                <td><span class="badge bg-light text-dark border">P{{ rule.priority }}</span></td>
+                <td><small class="text-muted">{{ rule.explanation[:100] }}{% if rule.explanation|length > 100 %}…{% endif %}</small></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="text-muted">No rules were fired for the given conditions.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Conflict Resolution -->
+  {% if conflict_log %}
+  <div class="card mb-4">
+    <div class="card-header bg-warning text-dark" data-bs-toggle="collapse" data-bs-target="#conflictPanel" style="cursor:pointer">
+      <i class="fas fa-balance-scale me-2"></i>Conflict Resolution Log ({{ conflict_log|length }} conflict(s) resolved)
+      <i class="fas fa-chevron-down float-end mt-1"></i>
+    </div>
+    <div class="collapse" id="conflictPanel">
+      <div class="card-body">
+        {% for entry in conflict_log %}
+        <div class="alert alert-warning mb-2 py-2">
+          <strong>Module:</strong> {{ entry.module.replace('_',' ').title() }} &mdash;
+          <strong>Competing:</strong> {{ entry.competing_rules | join(', ') }} &mdash;
+          <strong>Winner:</strong> <code>{{ entry.winner }}</code> &mdash;
+          <strong>Strategy:</strong> {{ entry.strategy.replace('_',' ').title() }}<br>
+          <small>{{ entry.explanation }}</small>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Forward-Chaining Trace -->
+  <div class="card mb-4">
+    <div class="card-header bg-dark text-white" data-bs-toggle="collapse" data-bs-target="#fcTrace" style="cursor:pointer">
+      <i class="fas fa-code me-2"></i>Forward-Chaining Execution Trace
+      <i class="fas fa-chevron-down float-end mt-1"></i>
+    </div>
+    <div class="collapse" id="fcTrace">
+      <div class="card-body" style="max-height:400px; overflow-y:auto">
+        {% for step in trace %}
+          {% if step.event == "rule_fired" %}
+          <div class="trace-item">
+            <span class="badge bg-success">FIRED</span>
+            <code class="ms-2">{{ step.rule_id }}</code>
+            <span class="ms-2 text-muted small">{{ step.module.replace('_',' ') }}</span>
+            <span class="ms-2 badge bg-light text-dark border" style="font-size:.7rem">{{ step.certainty }}%</span>
+            <div class="text-muted small mt-1">→ {{ step.conclusion }}</div>
+          </div>
+          {% elif step.event == "cycle_start" %}
+          <div class="text-muted small mb-1">── Iteration {{ step.iteration }} ──</div>
+          {% elif step.event == "quiescence" %}
+          <div class="trace-item quiescent">
+            <span class="badge bg-secondary">STOP</span>
+            <span class="ms-2 text-muted small">{{ step.message }}</span>
+          </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Overall Summary -->
+  <div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+      <i class="fas fa-file-alt me-2"></i>AI Summary
+    </div>
+    <div class="card-body">
+      <p class="mb-0">{{ explanation.overall_summary }}</p>
+    </div>
+  </div>
+
+  <div class="text-center">
+    <a href="/advisory" class="btn btn-success btn-lg px-5">
+      <i class="fas fa-redo me-2"></i>New Analysis
+    </a>
+    <a href="/knowledge" class="btn btn-outline-secondary btn-lg px-4 ms-2">
+      <i class="fas fa-book me-2"></i>View All Rules
+    </a>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const chartData = {{ chart_data | safe }};
+
+// Certainty Bar Chart
+new Chart(document.getElementById('certaintyChart'), {
+  type: 'bar',
+  data: {
+    labels: chartData.certainty_labels,
+    datasets: [{
+      label: 'Certainty (%)',
+      data: chartData.certainty_values,
+      backgroundColor: chartData.certainty_values.map(v =>
+        v>=85 ? 'rgba(46,204,113,.8)' : v>=70 ? 'rgba(241,196,15,.8)' : 'rgba(231,76,60,.8)'
+      ),
+      borderRadius: 6,
+    }]
+  },
+  options: {
+    responsive: true, plugins: { legend: { display: false } },
+    scales: { y: { min: 0, max: 100, ticks: { callback: v => v+'%' } } }
+  }
+});
+
+// Risk Doughnut
+const riskColor = chartData.risk_value >= 70 ? '#e74c3c' : chartData.risk_value >= 40 ? '#f39c12' : '#2ecc71';
+new Chart(document.getElementById('riskChart'), {
+  type: 'doughnut',
+  data: {
+    datasets: [{
+      data: [chartData.risk_value, 100 - chartData.risk_value],
+      backgroundColor: [riskColor, '#e9ecef'],
+      borderWidth: 0,
+    }]
+  },
+  options: {
+    cutout: '72%', responsive: true,
+    plugins: { legend: { display: false }, tooltip: { enabled: false } }
+  }
+});
+
+// Radar Chart
+if (chartData.radar_labels.length > 0) {
+  new Chart(document.getElementById('radarChart'), {
+    type: 'radar',
+    data: {
+      labels: chartData.radar_labels,
+      datasets: [{
+        label: 'Dominance %',
+        data: chartData.radar_values,
+        backgroundColor: 'rgba(52,152,219,.2)',
+        borderColor: '#3498db',
+        pointBackgroundColor: '#3498db',
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: { r: { min: 0, max: 100, ticks: { stepSize: 25 } } },
+      plugins: { legend: { display: false } }
+    }
+  });
+}
+</script>
+{% endblock %}

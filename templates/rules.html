@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block title %}Knowledge Base — CropAdvisor AI{% endblock %}
+
+{% block extra_head %}
+<style>
+
+  /* ── Tab buttons ─────────────────────────────────────────────────── */
+  #ruleTabs .nav-link {
+    background: #2e7d32;
+    color: #fff !important;
+    border: none;
+    border-radius: 6px 6px 0 0;
+    margin-right: 4px;
+    font-weight: 600;
+    opacity: 0.75;
+  }
+  #ruleTabs .nav-link:hover {
+    background: #1b5e20;
+    opacity: 1;
+  }
+  #ruleTabs .nav-link.active {
+    background: #1b5e20;
+    color: #fff !important;
+    opacity: 1;
+    border-bottom: 3px solid #a5d6a7;
+  }
+  #ruleTabs .badge {
+    background: rgba(255,255,255,0.25) !important;
+    color: #fff !important;
+  }
+
+  /* ── Rule cards ──────────────────────────────────────────────────── */
+  .rule-card { border-left: 5px solid #ccc; border-top: none; border-right: none; border-bottom: none; }
+  .rule-card.p1 { border-left-color: #e74c3c; }
+  .rule-card.p2 { border-left-color: #e67e22; }
+  .rule-card.p3 { border-left-color: #3498db; }
+  .rule-card.p4, .rule-card.p5 { border-left-color: #6c757d; }
+
+  /* ── Rule card headers — solid colour, white text ────────────────── */
+  .rule-header { padding: 10px 16px; font-weight: 600; font-size: .9rem; color: #fff; }
+  .rule-header.p1 { background: #e74c3c; }
+  .rule-header.p2 { background: #e67e22; }
+  .rule-header.p3 { background: #3498db; }
+  .rule-header.p4, .rule-header.p5 { background: #6c757d; }
+
+  /* rule id code inside header */
+  .rule-header code { color: #fff; background: rgba(0,0,0,0.18); padding: 2px 7px; border-radius: 4px; font-size: .85rem; }
+
+  /* ── Priority badge ──────────────────────────────────────────────── */
+  .priority-badge { border-radius: 4px; padding: 2px 8px; font-size: .75rem; font-weight: 700; color: #fff; }
+  .priority-badge.p1 { background: rgba(0,0,0,0.20); }
+  .priority-badge.p2 { background: rgba(0,0,0,0.20); }
+  .priority-badge.p3 { background: rgba(0,0,0,0.20); }
+  .priority-badge.p4, .priority-badge.p5 { background: rgba(0,0,0,0.20); }
+
+  /* ── Certainty bar ───────────────────────────────────────────────── */
+  .certainty-bar  { height: 6px; border-radius: 3px; background: #e9ecef; }
+  .certainty-fill { height: 6px; border-radius: 3px; }
+
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+  <div class="text-center mb-4">
+    <h2 class="fw-bold"><i class="fas fa-book text-success me-2"></i>Knowledge Base</h2>
+    <p class="text-muted">{{ total }} expert IF-THEN rules organised by advisory module</p>
+  </div>
+
+  <!-- Module tabs -->
+  <ul class="nav nav-tabs mb-0 flex-wrap" id="ruleTabs">
+    {% for group_name in rule_groups.keys() %}
+    <li class="nav-item">
+      <a class="nav-link {% if loop.first %}active{% endif %}"
+         href="#tab{{ loop.index }}" data-bs-toggle="tab">
+        {{ group_name }}
+        <span class="badge ms-1">{{ rule_groups[group_name]|length }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <!-- Tab content -->
+  <div class="tab-content border border-top-0 rounded-bottom p-3 bg-white shadow-sm mb-4">
+    {% for group_name, rules in rule_groups.items() %}
+    <div class="tab-pane fade {% if loop.first %}show active{% endif %}" id="tab{{ loop.index }}">
+      <div class="row g-3 mt-1">
+        {% for rule in rules %}
+        {% set pc = "p" ~ rule.priority %}
+        <div class="col-12">
+          <div class="card rule-card {{ pc }} shadow-sm overflow-hidden">
+
+            <!-- Header -->
+            <div class="rule-header {{ pc }} d-flex justify-content-between align-items-center">
+              <div class="d-flex align-items-center gap-3">
+                <code>{{ rule.id }}</code>
+                <span class="priority-badge {{ pc }}">Priority {{ rule.priority }}</span>
+              </div>
+              <div>
+                <small style="opacity:.85">Certainty: </small>
+                <strong>{{ rule.certainty }}%</strong>
+              </div>
+            </div>
+
+            <!-- Body -->
+            <div class="card-body py-3 px-4">
+              <div class="row g-3">
+
+                <!-- Conclusion -->
+                <div class="col-md-5">
+                  <div class="text-muted small fw-semibold mb-2 text-uppercase" style="letter-spacing:.5px">
+                    ✅ Conclusion
+                  </div>
+                  {% for k, v in rule.conclusion.items() %}
+                    {% if v and v != "—" %}
+                    <span class="badge me-1 mb-1"
+                          style="background:#e8f5e9; color:#1b5e20; border:1px solid #a5d6a7; font-size:.8rem; font-weight:600">
+                      {{ k.replace('_',' ').title() }}: {{ v }}
+                    </span>
+                    {% endif %}
+                  {% endfor %}
+                  <div class="certainty-bar mt-2">
+                    <div class="certainty-fill"
+                         style="width:{{ rule.certainty }}%;
+                                background:{% if rule.certainty >= 85 %}#2ecc71{% elif rule.certainty >= 70 %}#f39c12{% else %}#e74c3c{% endif %}">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Reasoning -->
+                <div class="col-md-7">
+                  <div class="text-muted small fw-semibold mb-2 text-uppercase" style="letter-spacing:.5px">
+                    💡 Reasoning
+                  </div>
+                  <p class="mb-0" style="color:#333; font-size:.88rem; line-height:1.6">
+                    {{ rule.explanation }}
+                  </p>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Legend -->
+  <div class="card shadow-sm">
+    <div class="card-body d-flex flex-wrap gap-3 align-items-center">
+      <strong>Priority Legend:</strong>
+      <span>
+        <span style="background:#e74c3c; color:#fff; border-radius:4px; padding:2px 10px; font-size:.8rem; font-weight:700">Priority 1</span>
+        <small class="text-muted ms-1">Safety-critical / highest specificity</small>
+      </span>
+      <span>
+        <span style="background:#e67e22; color:#fff; border-radius:4px; padding:2px 10px; font-size:.8rem; font-weight:700">Priority 2</span>
+        <small class="text-muted ms-1">High importance</small>
+      </span>
+      <span>
+        <span style="background:#3498db; color:#fff; border-radius:4px; padding:2px 10px; font-size:.8rem; font-weight:700">Priority 3</span>
+        <small class="text-muted ms-1">Standard advisory</small>
+      </span>
+      <span>
+        <span style="background:#6c757d; color:#fff; border-radius:4px; padding:2px 10px; font-size:.8rem; font-weight:700">Priority 4–5</span>
+        <small class="text-muted ms-1">Fallback / broad rules</small>
+      </span>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
